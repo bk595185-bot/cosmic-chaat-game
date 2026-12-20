@@ -1,0 +1,18 @@
+{
+  "name": "cosmic-chaat-neon-dash",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cosmic Chaat web game packaged with Capacitor for Android build preparation",
+  "scripts": {
+    "build": "echo Static game ready",
+    "android:add": "cap add android",
+    "android:sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}

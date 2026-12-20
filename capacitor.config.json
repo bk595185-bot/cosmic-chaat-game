@@ -1,0 +1,8 @@
+{
+  "appId": "com.cosmicchaat.neondash",
+  "appName": "Cosmic Chaat",
+  "webDir": ".",
+  "server": {
+    "androidScheme": "https"
+  }
+}
