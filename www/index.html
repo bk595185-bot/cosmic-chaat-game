@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101329">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<title>Cosmic Chaat 3.0 — Neon Dash</title>
+<style>
+:root{color-scheme:dark;--bg:#101329;--panel:#1b2040;--cyan:#59f3e2;--pink:#ff5da2;--gold:#ffd66b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#252b59 0,#101329 60%);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#fff;display:grid;place-items:center;padding:14px}
+.wrap{width:min(100%,520px)}header{display:flex;justify-content:space-between;align-items:center;margin:0 4px 10px;gap:12px}
+h1{font-size:clamp(22px,6vw,30px);margin:0;letter-spacing:.5px}h1 span{color:var(--cyan)}.sub{font-size:12px;color:#aeb6df;margin-top:2px}
+.stats{display:flex;gap:8px}.stat{background:#ffffff10;border:1px solid #ffffff18;border-radius:12px;padding:7px 10px;text-align:center;min-width:66px}.stat small{display:block;color:#aeb6df;font-size:10px;text-transform:uppercase;letter-spacing:1px}.stat b{font-size:18px}
+.gamebox{position:relative;border:1px solid #6972b866;border-radius:20px;overflow:hidden;box-shadow:0 18px 60px #0008;background:#090d22}
+canvas{display:block;width:100%;height:auto;touch-action:none}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#080b1bcc;backdrop-filter:blur(5px);padding:24px;text-align:center}
+.overlay.hidden{display:none}.panel{max-width:330px}.panel .emoji{font-size:52px}.panel h2{font-size:28px;margin:8px 0}.panel p{color:#c3c9e8;line-height:1.5;font-size:14px}
+button{border:0;border-radius:13px;padding:12px 20px;background:linear-gradient(135deg,#59f3e2,#8bffba);color:#101329;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 6px 20px #59f3e244}
+button:active{transform:scale(.97)}.hint{font-size:12px;color:#9da7d2;text-align:center;margin:10px 0}
+.controls{display:flex;justify-content:center;gap:14px;margin-top:8px}.move{width:72px;height:48px;font-size:21px;background:#ffffff14;color:white;border:1px solid #ffffff24;box-shadow:none;touch-action:none}
+.extras{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}.smallbtn{font-size:12px;padding:9px 12px;background:#ffffff12;color:#e8edff;border:1px solid #ffffff25;box-shadow:none}
+.modal{position:fixed;inset:0;z-index:5;background:#050817dd;display:grid;place-items:center;padding:18px}.modal.hidden{display:none}.modalcard{position:relative;width:min(100%,380px);background:#1b2040;border:1px solid #7a86c966;border-radius:18px;padding:22px;box-shadow:0 20px 70px #0009}.modalcard h2{margin:0 0 5px}.modalcard p{font-size:13px;color:#bfc8eb}.x{position:absolute;right:12px;top:12px;padding:7px 10px;background:#ffffff18;color:white;box-shadow:none}.shopitem{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid #ffffff18;font-size:13px}.shopitem button{padding:7px 10px;font-size:11px}.tiny{font-size:11px!important;color:#98a4d1!important}
+.mode-title{font-size:11px;letter-spacing:2px;color:#9deee9;font-weight:900;margin:15px 0 8px}.modes{display:flex;gap:7px;justify-content:center;margin-bottom:8px}.mode{font-size:10px;padding:9px 10px;background:#ffffff12;color:#eaf5ff;border:1px solid #ffffff28;box-shadow:none;flex:1}.mode.active{background:linear-gradient(135deg,#59f3e2,#8bffba);color:#101329;border-color:transparent}.mission-note{font-size:11px;color:#aeb6df;margin:5px 0 12px}.hudline{display:flex;justify-content:space-between;color:#aeb6df;font-size:11px;margin:8px 4px}.gamebox:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:20px;box-shadow:inset 0 0 35px #59f3e20c}.panel{animation:panelIn .45s ease-out}@keyframes panelIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+footer{font-size:11px;color:#727da9;text-align:center;margin-top:12px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header><div><h1>🌶️ COSMIC <span>CHAAT</span></h1><div class="sub">NEON DASH 3.0 • SURVIVE THE COSMOS</div></div>
+<div class="stats"><div class="stat"><small>Score</small><b id="score">0</b></div><div class="stat"><small>Best</small><b id="best">0</b></div><div class="stat"><small>Coins</small><b id="coins">0</b></div></div></header>
+<div class="gamebox"><canvas id="game" width="480" height="640" aria-label="Cosmic Chaat arcade game"></canvas>
+<div class="overlay" id="overlay"><div class="panel"><div class="emoji" id="heroEmoji">🛸</div><h2 id="headline">Ready, legend?</h2><p id="message">Steer your little saucer, grab the glowing golgappas and dodge the spicy asteroids. How long can you last?</p><div class="mode-title">CHOOSE YOUR MISSION</div><div class="modes"><button class="mode active" data-mode="normal">🌌 NORMAL</button><button class="mode" data-mode="easy">🟢 EASY</button><button class="mode" data-mode="hard">🔥 HARD</button></div><div class="mission-note" id="missionNote">Balanced speed • 3 lives • standard asteroid waves</div><button id="start" type="button">🚀 START MISSION</button></div></div>
+</div>
+<div class="hint">Move with ← → or A / D • On mobile, use the buttons or drag on the game</div><div class="hudline"><span id="modeHud">🌌 NORMAL MISSION</span><span id="lifeHud">❤️❤️❤️</span></div>
+<div class="controls"><button class="move" id="left" aria-label="Move left">◀</button><button class="move" id="right" aria-label="Move right">▶</button></div>
+<div class="extras">
+  <button class="smallbtn" id="dailyBtn">🎁 Daily reward</button>
+  <button class="smallbtn" id="shopBtn">🛍️ Ship shop</button>
+  <button class="smallbtn" id="soundBtn">🔊 Sound on</button>
+</div>
+<div class="modal hidden" id="shopModal"><div class="modalcard"><button class="x" id="closeShop">✕</button><h2>🚀 Ship shop</h2><p>Spend coins earned in your runs to unlock a new look.</p><div class="shopitem"><span>💙 Blue Comet</span><b>40 coins</b><button id="buyBlue">Unlock</button></div><div class="shopitem"><span>💜 Galaxy Ghost</span><b>80 coins</b><button id="buyPurple">Unlock</button></div><div class="shopitem"><span>🌈 Rainbow Rider</span><b>150 coins</b><button id="buyRainbow">Unlock</button></div><p class="tiny" id="shopStatus">Coins are earned by collecting golgappas.</p></div></div>
+<footer>VERSION 3.0 • Mission modes, ship shop, daily rewards & local progress. Ads are not connected.</footer>
+</main>
+<span id="lives" hidden></span>
+<script>
+(()=>{
+const c=document.getElementById('game'),ctx=c.getContext('2d'),W=c.width,H=c.height;
+const $=id=>document.getElementById(id);
+let player,items,particles,score,lives,frame,running,keys={},best=0,last=0,shake=0;
+let bank=0,owned={},ship='default',soundOn=true,audioCtx=null,mode='normal';
+try{best=+(localStorage.getItem('cosmicChaatBest')||0);bank=+(localStorage.getItem('cosmicChaatCoins')||0);owned=JSON.parse(localStorage.getItem('cosmicChaatOwned')||'{}');ship=localStorage.getItem('cosmicChaatShip')||'default';}catch(e){}
+$('best').textContent=best;$('coins').textContent=bank;
+function saveProgress(){try{localStorage.setItem('cosmicChaatCoins',bank);localStorage.setItem('cosmicChaatOwned',JSON.stringify(owned));localStorage.setItem('cosmicChaatShip',ship)}catch(e){}}
+function beep(freq=500,dur=.07,type='sine'){if(!soundOn)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.045,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur)}catch(e){}}
+function updateShipColor(){if(!player)return;let colors={default:'#59f3e2',blue:'#54a9ff',purple:'#c48aff',rainbow:['#ff5da2','#ffd66b','#59f3e2'][Math.floor((frame||0)/8)%3]};player.color=colors[ship]||colors.default}
+const modeInfo={normal:'Balanced speed • 3 lives • standard asteroid waves',easy:'Slower asteroids • more golgappas • 3 lives',hard:'Fast asteroid waves • tighter survival challenge • 3 lives'};
+document.querySelectorAll('.mode').forEach(btn=>btn.addEventListener('click',()=>{mode=btn.dataset.mode;document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b===btn));$('missionNote').textContent=modeInfo[mode];beep(520,.05)}));
+$('dailyBtn').addEventListener('click',()=>{let today=new Date().toLocaleDateString();let lastDay='';try{lastDay=localStorage.getItem('cosmicChaatDaily')||''}catch(e){}if(lastDay===today){alert('Daily reward already collected. Come back tomorrow!');return}bank+=25;try{localStorage.setItem('cosmicChaatDaily',today)}catch(e){}saveProgress();$('coins').textContent=bank;beep(740,.15);alert('🎁 Daily reward: +25 coins!')});
+$('shopBtn').addEventListener('click',()=>{$('shopModal').classList.remove('hidden');$('shopStatus').textContent='Your coins: '+bank+' • Tap unlock to buy or equip.'});
+$('closeShop').addEventListener('click',()=>$('shopModal').classList.add('hidden'));
+function buy(id,cost,label){if(owned[id]){ship=id;saveProgress();$('shopStatus').textContent=label+' equipped!';beep(650);return}if(bank<cost){$('shopStatus').textContent='Not enough coins yet. Collect more golgappas!';beep(180,.12,'square');return}bank-=cost;owned[id]=true;ship=id;saveProgress();$('coins').textContent=bank;$('shopStatus').textContent=label+' unlocked and equipped!';beep(820,.15)}
+$('buyBlue').onclick=()=>buy('blue',40,'Blue Comet');$('buyPurple').onclick=()=>buy('purple',80,'Galaxy Ghost');$('buyRainbow').onclick=()=>buy('rainbow',150,'Rainbow Rider');
+$('soundBtn').onclick=()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'🔊 Sound on':'🔇 Sound off';if(soundOn)beep(600)};
+
+const rand=(a,b)=>a+Math.random()*(b-a);
+function reset(){player={x:W/2,y:H-82,w:34,h:38,speed:mode==='easy'?6.6:mode==='hard'?5.4:5.8};items=[];particles=[];score=0;lives=3;frame=0;shake=0;$('score').textContent=0;$('lives').textContent='❤️❤️❤️';$('lifeHud').textContent='❤️❤️❤️';$('modeHud').textContent=(mode==='easy'?'🟢 EASY':mode==='hard'?'🔥 HARD':'🌌 NORMAL')+' MISSION'}
+function start(){reset();running=true;$('overlay').classList.add('hidden');last=0;requestAnimationFrame(loop)}
+function end(){running=false;if(score>best){best=score;$('best').textContent=best;try{localStorage.setItem('cosmicChaatBest',best)}catch(e){}}
+saveProgress();$('heroEmoji').textContent='🏆';$('headline').textContent='Spicy run over!';$('message').textContent=`You scored ${score}. ${score>=best?'New personal best!':'One more run?'} The galaxy still needs its chaat champion.`;$('start').textContent='PLAY AGAIN';$('overlay').classList.remove('hidden')}
+$('start').addEventListener('click',e=>{e.preventDefault();try{start()}catch(err){$('headline').textContent='Game startup error';$('message').textContent='Please reload this page in Chrome and try again.';console.error('Cosmic Chaat start error:',err)}});
+$('overlay').addEventListener('click',e=>{if(e.target===$('overlay')){try{start()}catch(err){console.error(err)}}});
+function spawn(){let good=Math.random()<(mode==='easy'?.43:.36);let base=mode==='hard'?3.1:mode==='easy'?1.7:2.2;let top=mode==='hard'?4.8:mode==='easy'?2.8:3.5;items.push({x:rand(25,W-25),y:-35,r:good?13:rand(16,23),good,vy:rand(base,top)+Math.min(score/250,3),rot:rand(0,6.2),spin:rand(-.06,.06)})}
+function burst(x,y,color,n=9){for(let i=0;i<n;i++)particles.push({x,y,vx:rand(-3,3),vy:rand(-3,3),life:rand(18,32),color})}
+function drawBackground(){ctx.fillStyle='#090d22';ctx.fillRect(0,0,W,H);
+for(let i=0;i<70;i++){let x=(i*97)%W,y=((i*173+frame*.55)%(H+20));ctx.fillStyle=i%5?'#7785bd55':'#b8fff0aa';ctx.fillRect(x,y, i%5?1.5:2, i%5?1.5:2)}
+ctx.strokeStyle='#4e5a9b22';ctx.lineWidth=1;for(let y=(frame*1.2)%42;y<H;y+=42){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}}
+function drawPlayer(){updateShipColor();ctx.save();ctx.translate(player.x,player.y);ctx.shadowBlur=20;ctx.shadowColor=player.color||'#59f3e2';ctx.fillStyle=player.color||'#59f3e2';ctx.beginPath();ctx.moveTo(0,-22);ctx.quadraticCurveTo(27,-7,24,10);ctx.quadraticCurveTo(0,23,-24,10);ctx.quadraticCurveTo(-27,-7,0,-22);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#17254a';ctx.beginPath();ctx.ellipse(0,-5,12,9,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#d8fff9';ctx.beginPath();ctx.arc(-4,-6,2,0,7);ctx.arc(5,-6,2,0,7);ctx.fill();ctx.fillStyle='#ffb45d';ctx.beginPath();ctx.moveTo(-9,16);ctx.lineTo(0,29+Math.sin(frame*.4)*4);ctx.lineTo(9,16);ctx.fill();ctx.restore()}
+function drawItem(o){ctx.save();ctx.translate(o.x,o.y);ctx.rotate(o.rot);if(o.good){ctx.shadowBlur=18;ctx.shadowColor='#ffd66b';ctx.fillStyle='#ffd66b';ctx.beginPath();ctx.arc(0,0,o.r,0,7);ctx.fill();ctx.fillStyle='#a64c24';ctx.beginPath();ctx.arc(0,0,5,0,7);ctx.fill();ctx.fillStyle='#fff1a8';ctx.beginPath();ctx.arc(-4,-5,3,0,7);ctx.fill()}else{ctx.shadowBlur=12;ctx.shadowColor='#ff5da2';ctx.fillStyle='#a73b78';ctx.strokeStyle='#ff83b6';ctx.lineWidth=3;ctx.beginPath();for(let i=0;i<8;i++){let a=i*Math.PI/4,r=o.r*(i%2?0.78:1);let x=Math.cos(a)*r,y=Math.sin(a)*r;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#ffb1d0';ctx.beginPath();ctx.arc(-4,-4,3,0,7);ctx.fill()}ctx.restore()}
+function loop(t){if(!running)return;let dt=Math.min((t-last)/16.67||1,2);last=t;frame+=dt;drawBackground();
+let dir=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0);player.x+=dir*player.speed*dt;player.x=Math.max(28,Math.min(W-28,player.x));
+let spawnGap=mode==='hard'?Math.max(15,34-score/22):mode==='easy'?Math.max(30,58-score/22):Math.max(22,48-score/18);if(frame%spawnGap<dt)spawn();
+for(let i=items.length-1;i>=0;i--){let o=items[i];o.y+=o.vy*dt;o.rot+=o.spin*dt;let dx=o.x-player.x,dy=o.y-player.y;
+if(Math.hypot(dx,dy)<o.r+19){if(o.good){score+=10;bank+=1;$('coins').textContent=bank;saveProgress();beep(720,.06);burst(o.x,o.y,'#ffd66b',13)}else{beep(150,.16,'sawtooth');lives--;shake=9;burst(o.x,o.y,'#ff5da2',15);$('lives').textContent='❤️'.repeat(lives)+'🖤'.repeat(3-lives);$('lifeHud').textContent='❤️'.repeat(lives)+'🖤'.repeat(3-lives)}items.splice(i,1);$('score').textContent=score;if(lives<=0){end();return}continue}
+if(o.y>H+40)items.splice(i,1)}
+for(let i=particles.length-1;i>=0;i--){let p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.life--;ctx.globalAlpha=Math.max(0,p.life/30);ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,3,3);ctx.globalAlpha=1;if(p.life<=0)particles.splice(i,1)}
+ctx.save();if(shake>0){ctx.translate(rand(-shake,shake),rand(-shake,shake));shake*=.8}
+items.forEach(drawItem);drawPlayer();ctx.restore();
+ctx.fillStyle='#ffffffaa';ctx.font='12px system-ui';ctx.fillText('✦ GOLGAPPA +10',14,24);ctx.fillStyle='#a8b8ee';ctx.fillText(mode.toUpperCase()+' MISSION',W-120,24);
+requestAnimationFrame(loop)}
+window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true;if(e.key===' '&&!running&&$('overlay').classList.contains('hidden')===false)start()});
+window.addEventListener('keyup',e=>keys[e.key]=false);
+function hold(id,key){let b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();keys[key]=true;b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>keys[key]=false))}
+hold('left','ArrowLeft');hold('right','ArrowRight');
+let dragging=false;c.addEventListener('pointerdown',e=>{dragging=true;c.setPointerCapture(e.pointerId);moveTo(e)});c.addEventListener('pointermove',e=>{if(dragging)moveTo(e)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>c.addEventListener(ev,()=>dragging=false));
+function moveTo(e){let r=c.getBoundingClientRect();player.x=Math.max(28,Math.min(W-28,(e.clientX-r.left)/r.width*W))}
+reset();drawBackground();drawPlayer();
+})();
+</script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(err => console.warn("SW registration failed", err))); }</script>
+</body></html>
