@@ -41,7 +41,7 @@ footer{font-size:11px;color:#727da9;text-align:center;margin-top:12px}
   <button class="smallbtn" id="soundBtn">🔊 Sound on</button>
 </div>
 <div class="modal hidden" id="shopModal"><div class="modalcard"><button class="x" id="closeShop">✕</button><h2>🚀 Ship shop</h2><p>Spend coins earned in your runs to unlock a new look.</p><div class="shopitem"><span>💙 Blue Comet</span><b>40 coins</b><button id="buyBlue">Unlock</button></div><div class="shopitem"><span>💜 Galaxy Ghost</span><b>80 coins</b><button id="buyPurple">Unlock</button></div><div class="shopitem"><span>🌈 Rainbow Rider</span><b>150 coins</b><button id="buyRainbow">Unlock</button></div><p class="tiny" id="shopStatus">Coins are earned by collecting golgappas.</p></div></div>
-<footer>VERSION 3.0 • Mission modes, ship shop, daily rewards & local progress. Ads are not connected.</footer>
+<footer>VERSION 3.0 • Mission modes, ship shop, daily rewards & rewarded test ads.</footer>
 </main>
 <span id="lives" hidden></span>
 <script>
@@ -53,6 +53,7 @@ let bank=0,owned={},ship='default',soundOn=true,audioCtx=null,mode='normal';
 try{best=+(localStorage.getItem('cosmicChaatBest')||0);bank=+(localStorage.getItem('cosmicChaatCoins')||0);owned=JSON.parse(localStorage.getItem('cosmicChaatOwned')||'{}');ship=localStorage.getItem('cosmicChaatShip')||'default';}catch(e){}
 $('best').textContent=best;$('coins').textContent=bank;
 function saveProgress(){try{localStorage.setItem('cosmicChaatCoins',bank);localStorage.setItem('cosmicChaatOwned',JSON.stringify(owned));localStorage.setItem('cosmicChaatShip',ship)}catch(e){}}
+window.addEventListener('cosmicChaatReward',()=>{bank+=50;saveProgress();$('coins').textContent=bank;alert('🎉 Reward earned: +50 coins!')});
 function beep(freq=500,dur=.07,type='sine'){if(!soundOn)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.045,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur)}catch(e){}}
 function updateShipColor(){if(!player)return;let colors={default:'#59f3e2',blue:'#54a9ff',purple:'#c48aff',rainbow:['#ff5da2','#ffd66b','#59f3e2'][Math.floor((frame||0)/8)%3]};player.color=colors[ship]||colors.default}
 const modeInfo={normal:'Balanced speed • 3 lives • standard asteroid waves',easy:'Slower asteroids • more golgappas • 3 lives',hard:'Fast asteroid waves • tighter survival challenge • 3 lives'};
@@ -98,5 +99,6 @@ function moveTo(e){let r=c.getBoundingClientRect();player.x=Math.max(28,Math.min
 reset();drawBackground();drawPlayer();
 })();
 </script>
-<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(err => console.warn("SW registration failed", err))); }</script>
+<script type="module" src="/src/admob.js"></script>
+<script>if ("serviceWorker" in navigator && location.hostname !== "localhost") { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(err => console.warn("SW registration failed", err))); }</script>
 </body></html>
