@@ -1,3 +1,4 @@
+
 name: Android Build
 
 on:
@@ -6,6 +7,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -15,26 +17,25 @@ jobs:
         with:
           node-version: 22
 
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
       - name: Install dependencies
-        
+        run: npm install
+
       - name: Prepare web files
         run: |
           mkdir -p www
           cp index.html www/index.html
-          
-        run: npm install
 
       - name: Add Android platform
         run: npx cap add android
 
       - name: Sync Android
         run: npx cap sync android
-
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 21
 
       - name: Build APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
@@ -44,3 +45,4 @@ jobs:
         with:
           name: Cosmic-Chaat-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          
