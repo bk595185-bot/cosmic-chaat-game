@@ -16,6 +16,12 @@ jobs:
           node-version: 22
 
       - name: Install dependencies
+        
+      - name: Prepare web files
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+          
         run: npm install
 
       - name: Add Android platform
